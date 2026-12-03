@@ -70,8 +70,32 @@
     });
   });
 
-  // 3. Saltos de capítulos en el Tráiler Oficial
+  // 3. Control de reproducción y capítulos del Tráiler Oficial
   const trailerVideo = document.getElementById('trailerVideo');
+  const videoBigPlay = document.getElementById('videoBigPlay');
+
+  if (trailerVideo && videoBigPlay) {
+    const syncOverlay = () => {
+      const playing = !trailerVideo.paused && !trailerVideo.ended;
+      videoBigPlay.classList.toggle('is-hidden', playing);
+    };
+
+    videoBigPlay.addEventListener('click', () => {
+      const p = trailerVideo.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          trailerVideo.muted = true;
+          trailerVideo.play();
+        });
+      }
+    });
+
+    trailerVideo.addEventListener('play', syncOverlay);
+    trailerVideo.addEventListener('playing', syncOverlay);
+    trailerVideo.addEventListener('pause', syncOverlay);
+    trailerVideo.addEventListener('ended', syncOverlay);
+  }
+
   document.querySelectorAll('[data-seek]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!trailerVideo) return;
