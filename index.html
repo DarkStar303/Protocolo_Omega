@@ -2,120 +2,418 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Protocolo Omega: Rescate Tecnológico — Portal Oficial</title>
-  <meta name="description" content="Videojuego 3D isométrico de sigilo e infiltración. Juega en el navegador, mira el tráiler y descarga el GDD.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protocolo Omega: Rescate Tecnológico — Portal Oficial WebGL</title>
+  <meta name="description" content="Portal oficial de Protocolo Omega: Rescate Tecnológico. Videojuego 3D isométrico de sigilo, infiltración e IA desarrollado en Unity 6 (WebGL).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-<header class="topbar">
-  <a class="brand" href="#inicio">PROTOCOLO <span>OMEGA</span></a>
-  <nav>
-    <a href="#jugar">Jugar</a>
-    <a href="#controles">Controles</a>
-    <a href="#trailer">Tráiler</a>
-    <a href="#pisos">Los 6 pisos</a>
-    <a href="#gdd">GDD</a>
-    <a href="#equipo">Equipo</a>
-  </nav>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="scanline-overlay" aria-hidden="true"></div>
+
+<!-- BARRA DE NAVEGACIÓN TÁCTICA -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#inicio">
+      <span class="brand-dot"></span>
+      PROTOCOLO <em>OMEGA</em>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#jugar">Jugar</a>
+      <a href="#trailer">Tráiler</a>
+      <a href="#controles">Mecánicas y Controles</a>
+      <a href="#pisos">Los 6 Pisos</a>
+      <a href="#galeria">Arte y Capturas</a>
+      <a href="#gdd">GDD (PDF)</a>
+      <a href="#equipo">Equipo</a>
+    </nav>
+    <a class="btn btn-sm btn-glow" href="#jugar">▶ Jugar Ahora</a>
+  </div>
 </header>
 
+<!-- HERO PRINCIPAL -->
 <section class="hero" id="inicio">
-  <p class="tag">JUEGO 3D ISOMÉTRICO · SIGILO · INFILTRACIÓN · WEBGL</p>
-  <h1>PROTOCOLO OMEGA</h1>
-  <h2>Rescate Tecnológico</h2>
-  <p class="lead">
-    La IA villana <b>NÉMESIS</b> robó 15 componentes electrónicos y los escondió en su torre de 6 pisos.
-    Como la <b>Unidad X-01</b>, infíltrate, recupéralos y escapa por el helipuerto antes de que el reloj llegue a 00:00.
-  </p>
-  <div class="cta">
-    <a class="btn primary" href="#jugar">▶ Jugar ahora</a>
-    <a class="btn" href="#trailer">Ver tráiler</a>
-    <a class="btn" href="#gdd">Descargar GDD (PDF)</a>
-  </div>
-</section>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        UNIDAD X-01 EN LÍNEA · UNITY 6 WEBGL · 3D ISOMÉTRICO
+      </div>
+      <h1 class="hero-title">
+        PROTOCOLO <span>OMEGA</span>
+      </h1>
+      <p class="hero-subtitle">RESCATE TECNOLÓGICO</p>
+      <p class="hero-lead">
+        La inteligencia artificial hostil <strong>NÉMESIS</strong> saqueó <strong>15 componentes electrónicos de alta tecnología</strong> y los ocultó bajo llave en los <strong>6 pisos fortificados</strong> de su torre para ensamblar un Mega-Robot. Toma el control de la <strong>Unidad X-01</strong>, burla guardias con IA, cámaras y láseres, sabotea el ensamblaje y escapa en el helipuerto antes de que el reloj llegue a <code>00:00</code>.
+      </p>
 
-<section id="jugar" class="block">
-  <h3>Videojuego jugable</h3>
-  <p class="muted">Se ejecuta directamente en el navegador de escritorio, sin descargas. Haz clic dentro del juego para dar foco al teclado.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#jugar">▶ Iniciar Infiltración (WebGL)</a>
+        <a class="btn btn-secondary" href="#trailer">🎬 Ver Tráiler Oficial</a>
+        <a class="btn btn-outline" href="docs/GDD_Protocolo_Omega.pdf" download>⬇ Descargar GDD (PDF)</a>
+      </div>
 
-  <div class="game-wrap" id="gameWrap">
-    <iframe id="gameFrame" src="game/index.html" title="Protocolo Omega - WebGL" scrolling="no" allowfullscreen allow="fullscreen; autoplay; gamepad"></iframe>
-    <div class="placeholder" id="gamePlaceholder" hidden>
-      <p><b>El build WebGL aún no está cargado.</b></p>
-      <p>Copia el contenido de la carpeta de build de Unity dentro de <code>game/</code> (debe existir <code>game/index.html</code>).</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>6</strong>
+          <span>Pisos Únicos</span>
+        </div>
+        <div class="stat-item">
+          <strong>15</strong>
+          <span>Componentes 3D</span>
+        </div>
+        <div class="stat-item">
+          <strong>180s</strong>
+          <span>Contrarreloj</span>
+        </div>
+        <div class="stat-item">
+          <strong>FSM</strong>
+          <span>IA + NavMesh</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TARJETA INTERACTIVA DE ARTE PROPIO (TEXTURIZADO / WIREFRAME) -->
+    <div class="hero-showcase reveal">
+      <div class="holo-card">
+        <div class="holo-header">
+          <span class="holo-tag">// MODELADO 3D DE CREACIÓN PROPIA</span>
+          <div class="holo-tabs" role="tablist">
+            <button class="holo-tab active" data-model="x01_tex" type="button">X-01 PBR</button>
+            <button class="holo-tab" data-model="x01_wire" type="button">X-01 Malla</button>
+            <button class="holo-tab" data-model="guard_tex" type="button">Guardia PBR</button>
+            <button class="holo-tab" data-model="guard_wire" type="button">Guardia Malla</button>
+          </div>
+        </div>
+        <div class="holo-stage">
+          <img id="heroModelImg" src="media/shots/x01_tex.jpg" alt="Modelo 3D propio de Unidad X-01">
+          <div class="holo-caption" id="heroModelCaption">
+            <strong>UNIDAD X-01 (PROTAGONISTA)</strong>
+            <span>Modelo 3D propio con texturas PBR y 6 animaciones integradas en Unity 6</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="game-actions">
-    <button class="btn" id="btnFullscreen">⛶ Pantalla completa</button>
-    <span class="muted">Navegadores recomendados: Chrome, Edge o Firefox de escritorio.</span>
+</section>
+
+<!-- 1. VIDEOJUEGO JUGABLE EN NAVEGADOR -->
+<section id="jugar" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">ENTREGABLE 01 · EJECUCIÓN DIRECTA EN NAVEGADOR</span>
+      <h2>Terminal Jugable WebGL</h2>
+      <p>Sin descargas ni instalaciones. Haz clic dentro del monitor táctico para activar el audio y el control por teclado.</p>
+    </div>
+
+    <div class="terminal-shell reveal" id="gameWrap">
+      <div class="terminal-bar">
+        <div class="terminal-lights">
+          <span class="tl cyan"></span>
+          <span class="tl amber"></span>
+          <span class="tl green"></span>
+          <span class="terminal-title">X01_INFILTRATION_LINK // 1920×1080 WEBGL</span>
+        </div>
+        <div class="terminal-controls">
+          <button class="btn-chip" id="btnReloadGame" type="button" title="Reiniciar instancia WebGL">↻ Reiniciar Juego</button>
+          <button class="btn-chip primary" id="btnFullscreen" type="button">⛶ Pantalla Completa</button>
+        </div>
+      </div>
+
+      <div class="game-viewport">
+        <iframe
+          id="gameFrame"
+          src="game/index.html?v=3"
+          title="Protocolo Omega: Rescate Tecnológico — Juego WebGL"
+          scrolling="no"
+          allowfullscreen
+          allow="fullscreen; autoplay; gamepad">
+        </iframe>
+      </div>
+
+      <div class="quick-controls-strip">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>Mover X-01</span></div>
+        <div><kbd>E</kbd> <span>Botones / Ascensor / Baliza</span></div>
+        <div><kbd>ESPACIO</kbd> o <kbd>CLIC IZQ</kbd> <span>Pulso EMP (4s Stun)</span></div>
+        <div><kbd>CTRL</kbd> o <kbd>C</kbd> <span>Camuflaje en Servidor</span></div>
+        <div><kbd>ESC</kbd> <span>Pausar</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="controles" class="block">
-  <h3>Instrucciones y controles</h3>
-  <div class="grid controls">
-    <div class="card"><kbd>W A S D</kbd> / <kbd>↑ ← ↓ →</kbd><p>Mover a la Unidad X-01 (alineado a la cámara isométrica).</p></div>
-    <div class="card"><kbd>E</kbd><p>Pulsar botones de panel, usar ascensores y activar la baliza del helipuerto.</p></div>
-    <div class="card"><kbd>Espacio</kbd> / <kbd>Clic izq.</kbd><p>Pulso EMP desde el pecho: aturde a un guardia 4 s (enfriamiento 5 s).</p></div>
-    <div class="card"><kbd>Ctrl</kbd> / <kbd>C</kbd><p>Camuflarte dentro de una estación de servidores (visor verde, sin moverte).</p></div>
-    <div class="card"><kbd>Esc</kbd><p>Pausar / reanudar la partida.</p></div>
-  </div>
-  <div class="grid rules">
-    <div class="card"><h4>🏆 Victoria</h4><p>Recupera los 15 componentes, activa la baliza del Piso 6 y sobrevive 10 s hasta que aterrice el helicóptero.</p></div>
-    <div class="card"><h4>💀 Derrota</h4><p>Pierde tus 3 vidas (guardias o láseres) o que el reloj global de 180 s llegue a 00:00.</p></div>
-    <div class="card"><h4>💡 Consejos</h4><p>Las puertas solo se abren con sus botones. Una puerta que se mueve sobre un guardia lo aturde 4 s. Los láseres alternan 3 s encendido / 2 s apagado.</p></div>
-  </div>
-</section>
+<!-- 2. TRÁILER OFICIAL INCRUSTADO -->
+<section id="trailer" class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">ENTREGABLE 02 · MATERIAL REAL EN EJECUCIÓN (01:22)</span>
+      <h2>Tráiler Oficial del Proyecto</h2>
+      <p> Recorrido cinematográfico y demostración real de mecánicas, infiltración, persecución IA, puzles de puertas y extracción en el helipuerto.</p>
+    </div>
 
-<section id="trailer" class="block">
-  <h3>Tráiler oficial</h3>
-  <div class="video-wrap">
-    <!-- Opción A: video local (coloca el archivo en media/trailer.mp4) -->
-    <video id="trailerVideo" controls preload="metadata" poster="media/poster.jpg">
-      <source src="media/trailer.mp4" type="video/mp4">
-      Tu navegador no soporta video HTML5.
-    </video>
-    <!-- Opción B: YouTube. Descomenta y pon tu ID, y borra el <video> de arriba.
-    <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Tráiler" allowfullscreen></iframe>
-    -->
-  </div>
-  <p class="muted">Duración recomendada: 30–90 s. Guarda el video como <code>media/trailer.mp4</code>.</p>
-</section>
-
-<section id="pisos" class="block">
-  <h3>Los 6 pisos de NÉMESIS</h3>
-  <div class="grid floors">
-    <div class="card f1"><h4>Piso 1 · Almacén Industrial</h4><p>1 Núcleo de Energía</p></div>
-    <div class="card f2"><h4>Piso 2 · Monitoreo y Oficinas</h4><p>2 Sensores Ópticos</p></div>
-    <div class="card f3"><h4>Piso 3 · Laboratorio de Circuitos</h4><p>3 Microchips Cuánticos</p></div>
-    <div class="card f4"><h4>Piso 4 · Taller de Ensamblaje</h4><p>4 Servomotores Pesados</p></div>
-    <div class="card f5"><h4>Piso 5 · Bóveda de NÉMESIS</h4><p>5 Procesadores Centrales</p></div>
-    <div class="card f6"><h4>Piso 6 · Helipuerto</h4><p>Extracción final (10 s)</p></div>
+    <div class="trailer-shell reveal">
+      <div class="video-viewport">
+        <video id="trailerVideo" controls preload="metadata" poster="media/poster.jpg">
+          <source src="media/trailer.mp4?v=3" type="video/mp4">
+          Tu navegador no soporta reproducción de video HTML5.
+        </video>
+      </div>
+      <div class="trailer-chapters">
+        <span class="chapter-label">Saltar a momento clave:</span>
+        <button class="btn-chip" data-seek="0" type="button">00:00 · Apertura</button>
+        <button class="btn-chip" data-seek="12" type="button">00:12 · Infiltración y Pulso EMP</button>
+        <button class="btn-chip" data-seek="38" type="button">00:38 · Pisos y Componentes 3D</button>
+        <button class="btn-chip" data-seek="68" type="button">01:08 · Clímax y Cierre</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="gdd" class="block">
-  <h3>Documento de Diseño (GDD)</h3>
-  <p class="muted">Versión final actualizada del Game Design Document.</p>
-  <a class="btn primary" href="docs/GDD_Protocolo_Omega.pdf" download>⬇ Descargar GDD en PDF</a>
-</section>
+<!-- 3. CONTROLES, REGLAS Y MECÁNICAS TÉCNICAS -->
+<section id="controles" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">MANUAL OPERATIVO DE CAMPO</span>
+      <h2>Controles, Reglas y Mecánicas</h2>
+      <p>Cada mecánica combina física 3D en Unity, detección por <code>Physics.Raycast</code>, zonas <code>Trigger</code>, gestión de tiempo y navegación con <code>NavMeshAgent</code>.</p>
+    </div>
 
-<section id="equipo" class="block">
-  <h3>Equipo y recursos</h3>
-  <div class="grid team">
-    <div class="card"><h4>[Nombre Integrante 1]</h4><p>Arte 3D y escenarios</p></div>
-    <div class="card"><h4>[Nombre Integrante 2]</h4><p>Programación de mecánicas</p></div>
-    <div class="card"><h4>[Nombre Integrante 3]</h4><p>IA, UI, audio y despliegue</p></div>
+    <div class="controls-grid reveal">
+      <article class="cyber-card">
+        <div class="card-icon cyan">✥</div>
+        <div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div>
+        <h3>Movimiento Isométrico 3D</h3>
+        <p>Desplazamiento omnidireccional en el plano <code>X/Z</code> proyectado respecto al ángulo de la cámara isométrica (42°) con rotación suave <code>Quaternion.Slerp</code> y transparencia automática de muros frontales.</p>
+      </article>
+
+      <article class="cyber-card">
+        <div class="card-icon cyan">⚡</div>
+        <div class="key-row"><kbd>ESPACIO</kbd> / <kbd>CLIC IZQ.</kbd></div>
+        <h3>Pulso EMP del Pecho</h3>
+        <p>Dispara un <code>Physics.Raycast</code> frontal desde el núcleo del pecho de la Unidad X-01 que deja en cortocircuito a guardias o cámaras durante <strong>4 segundos</strong>. Posee un enfriamiento (<em>cooldown</em>) de <strong>5 segundos</strong>.</p>
+      </article>
+
+      <article class="cyber-card">
+        <div class="card-icon amber">🔓</div>
+        <div class="key-row"><kbd>E</kbd></div>
+        <h3>Paneles, Puertas e Impacto</h3>
+        <p>Las habitaciones aseguradas solo se abren pulsando sus <strong>Botones de Panel</strong>. Si accionas una puerta motorizada cuando un guardia cruza el umbral, el golpe hidráulico lo aturde <strong>4 segundos</strong>.</p>
+      </article>
+
+      <article class="cyber-card">
+        <div class="card-icon green">🛡</div>
+        <div class="key-row"><kbd>CTRL</kbd> / <kbd>C</kbd></div>
+        <h3>Camuflaje en Servidores</h3>
+        <p>Al entrar al <code>Trigger</code> de una Estación de Servidores puedes plegarte en modo sigilo (<code>isHidden = true</code>, visor LED verde), volviéndote indetectable ante guardias y cámaras mientras permanezcas inmóvil.</p>
+      </article>
+    </div>
+
+    <div class="rules-banner reveal">
+      <div class="rule-box win">
+        <h4>🏆 Condición de Victoria — "Amenaza Neutralizada"</h4>
+        <p>Recuperar los <strong>15 componentes electrónicos realistas</strong> distribuidos en los primeros 5 pisos (<code>1 + 2 + 3 + 4 + 5</code>), subir al <strong>Piso 6 (Helipuerto)</strong>, activar la baliza con <kbd>E</kbd> y sobrevivir la cuenta regresiva de <strong>10 segundos</strong> hasta el aterrizaje del helicóptero aliado.</p>
+      </div>
+      <div class="rule-box lose">
+        <h4>💀 Condición de Derrota — "Unidad Desconectada"</h4>
+        <p>Perder los <strong>3 puntos de integridad (vidas)</strong> al ser interceptado por los Bots Guardias Corruptos o cruzar barreras láser activas (ciclo <code>3s ON / 2s OFF</code>), o permitir que el temporizador global de <strong>180 segundos (03:00)</strong> llegue a <code>00:00</code>.</p>
+      </div>
+    </div>
   </div>
-  <p class="muted">Recursos propios: modelo 3D y animaciones de la Unidad X-01 y del Bot Guardia Corrupto, y todos los scripts C#. Recursos de terceros: indicados en el GDD.</p>
 </section>
 
-<footer>
-  <p>Protocolo Omega: Rescate Tecnológico · Game Development · Hecho con Unity 6 (WebGL)</p>
+<!-- 4. DOSSIER INTERACTIVO DE LOS 6 PISOS DE NÉMESIS -->
+<section id="pisos" class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">ARQUITECTURA MODULAR CERO REPETICIÓN</span>
+      <h2>Los 6 Pisos de la Torre de NÉMESIS</h2>
+      <p>Selecciona cada nivel para inspeccionar su distribución arquitectónica única, su cuota de componentes 3D realistas y sus sistemas defensivos.</p>
+    </div>
+
+    <div class="floors-explorer reveal">
+      <div class="floor-selector" id="floorSelector" role="tablist">
+        <button class="floor-btn active" data-floor="0" type="button">
+          <span class="f-num">P1</span>
+          <span class="f-name">Almacén Industrial</span>
+          <span class="f-quota">1 pieza</span>
+        </button>
+        <button class="floor-btn" data-floor="1" type="button">
+          <span class="f-num">P2</span>
+          <span class="f-name">Monitoreo y Oficinas</span>
+          <span class="f-quota">2 piezas</span>
+        </button>
+        <button class="floor-btn" data-floor="2" type="button">
+          <span class="f-num">P3</span>
+          <span class="f-name">Laboratorio Cuántico</span>
+          <span class="f-quota">3 piezas</span>
+        </button>
+        <button class="floor-btn" data-floor="3" type="button">
+          <span class="f-num">P4</span>
+          <span class="f-name">Taller de Ensamblaje</span>
+          <span class="f-quota">4 piezas</span>
+        </button>
+        <button class="floor-btn" data-floor="4" type="button">
+          <span class="f-num">P5</span>
+          <span class="f-name">Bóveda de NÉMESIS</span>
+          <span class="f-quota">5 piezas</span>
+        </button>
+        <button class="floor-btn" data-floor="5" type="button">
+          <span class="f-num">P6</span>
+          <span class="f-name">Helipuerto Exterior</span>
+          <span class="f-quota">Extracción</span>
+        </button>
+      </div>
+
+      <div class="floor-detail-card" id="floorDetailCard">
+        <div class="floor-detail-media">
+          <img id="floorImg" src="media/shots/floor1.jpg" alt="Vista isométrica Piso 1">
+          <span class="floor-badge" id="floorBadge">CUOTA: 1 NÚCLEO DE ENERGÍA</span>
+        </div>
+        <div class="floor-detail-info">
+          <div class="floor-theme-tag" id="floorThemeTag">ILUMINACIÓN ÁMBAR INDUSTRIAL</div>
+          <h3 id="floorTitle">Piso 1 — Almacén Industrial de Suministros</h3>
+          <p id="floorDesc">Planta en "L" con estanterías de carga pesada, una estación de servidores para camuflaje en el corredor central y una Cámara de Carga Blindada en el sector Noreste accionada por botón exterior.</p>
+          <ul class="floor-specs" id="floorSpecs">
+            <li><strong>Componente 3D:</strong> 1× Núcleo de Energía (reactor cilíndrico con anillos de contención).</li>
+            <li><strong>Defensas IA:</strong> 1 Bot Guardia Corrupto en ruta perimetral.</li>
+            <li><strong>Desbloqueo:</strong> Activa el ascensor Noroeste hacia el Piso 2.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. GALERÍA DE ARTE PROPIO Y EVIDENCIAS -->
+<section id="galeria" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">EVIDENCIAS VISUALES DEL PROYECTO</span>
+      <h2>Arte 3D Propio e Interfaz en Ejecución</h2>
+      <p>Haz clic en cualquier captura para ampliarla en alta resolución.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <figure class="gallery-item wide" data-full="media/shots/evidencia1_arte_propio.jpg">
+        <img src="media/shots/evidencia1_arte_propio.jpg" alt="Malla wireframe y texturizado PBR de Unidad X-01 y Bot Guardia Corrupto" loading="lazy">
+        <figcaption>Arte Propio 3D — Comparativa de Malla Poligonal (Wireframe) y Texturizado PBR de Unidad X-01 y Bot Guardia Corrupto</figcaption>
+      </figure>
+
+      <figure class="gallery-item" data-full="media/shots/shot_emp.jpg">
+        <img src="media/shots/shot_emp.jpg" alt="Disparo de Pulso EMP y HUD en partida" loading="lazy">
+        <figcaption>Combate Táctico — Pulso EMP del pecho aturdiendo 4s al Bot Guardia Corrupto</figcaption>
+      </figure>
+
+      <figure class="gallery-item" data-full="media/shots/shot_door.jpg">
+        <img src="media/shots/shot_door.jpg" alt="Apertura de cámara blindada y cuota completada" loading="lazy">
+        <figcaption>Puzle de Habitación — Cámara blindada abierta por botón y desbloqueo de ascensor</figcaption>
+      </figure>
+
+      <figure class="gallery-item" data-full="media/shots/shot_vault.jpg">
+        <img src="media/shots/shot_vault.jpg" alt="Bóveda Central de NÉMESIS en el Piso 5" loading="lazy">
+        <figcaption>Piso 5 — Bóveda Central de NÉMESIS con barreras láser, cámaras y 15/15 piezas</figcaption>
+      </figure>
+
+      <figure class="gallery-item" data-full="media/shots/shot_helipad.jpg">
+        <img src="media/shots/shot_helipad.jpg" alt="Extracción en el Helipuerto del Piso 6" loading="lazy">
+        <figcaption>Piso 6 — Descenso del Helicóptero Aliado durante los 10 segundos de extracción</figcaption>
+      </figure>
+
+      <figure class="gallery-item" data-full="media/shots/shot_victory.jpg">
+        <img src="media/shots/shot_victory.jpg" alt="Pantalla de Victoria Amenaza Neutralizada" loading="lazy">
+        <figcaption>Estado Final — Pantalla de Victoria "¡Amenaza Neutralizada!" con estadísticas</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DOCUMENTO DE DISEÑO (GDD EN PDF) Y ARQUITECTURA C# -->
+<section id="gdd" class="section section-alt">
+  <div class="container">
+    <div class="gdd-banner reveal">
+      <div class="gdd-copy">
+        <span class="kicker">ENTREGABLE 03 · DOCUMENTACIÓN OFICIAL ACTUALIZADA</span>
+        <h2>Game Design Document (GDD Final)</h2>
+        <p>
+          Documento de diseño completo y sincronizado con la versión final del videojuego en Unity 6: concepto, controles isométricos 3D, reglas de cuota por piso, máquina de estados finitos (FSM) con <code>NavMesh</code>, sensores por <code>Trigger</code> y <code>Physics.Raycast</code>, diseño de HUD, evidencias visuales y desglose de autoría.
+        </p>
+        <div class="gdd-actions">
+          <a class="btn btn-primary" href="docs/GDD_Protocolo_Omega.pdf" download>⬇ Descargar GDD en PDF</a>
+          <a class="btn btn-secondary" href="docs/GDD_Protocolo_Omega.pdf" target="_blank" rel="noopener">👁 Ver PDF en el Navegador</a>
+        </div>
+      </div>
+
+      <div class="arch-box">
+        <h4>// Arquitectura Modular de Scripts (C#)</h4>
+        <ul>
+          <li><code>GameManager.cs</code> <span>Singleton, estados, reloj 180s, vidas y pisos WebGL</span></li>
+          <li><code>PlayerController.cs</code> <span>Movimiento X/Z, Slerp, Camuflaje y Raycast EMP</span></li>
+          <li><code>IsometricCamera.cs</code> <span>Seguimiento suave 42° y transparencia WallCutaway</span></li>
+          <li><code>EnemyAI.cs</code> + <code>SecurityCamera.cs</code> <span>FSM (Patrulla/Persecución/Stun) y conos Raycast</span></li>
+          <li><code>SecurityDoor.cs</code> + <code>DoorButton.cs</code> <span>Puertas con NavMeshObstacle e impacto de 4s</span></li>
+          <li><code>UIManager.cs</code> + <code>AudioManager.cs</code> <span>HUD 1920×1080 por eventos y mezcla BGM/SFX</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. EQUIPO DE DESARROLLO Y AUTORÍA -->
+<section id="equipo" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">CRÉDITOS Y ORGANIZACIÓN TÉCNICA</span>
+      <h2>Equipo de Desarrollo</h2>
+      <p>Proyecto Final — Asignatura: <strong>Game Development</strong> (Evaluación Final · Diciembre 2026).</p>
+    </div>
+
+    <div class="team-grid reveal">
+      <article class="team-card">
+        <div class="avatar-badge">JM</div>
+        <h3>Julio Mateo Bustillos Serrano</h3>
+        <span class="role-tag">Arte 3D, Diseño de Niveles Modulares y Narrativa Visual</span>
+        <p>Modelado, texturizado PBR e integración de animaciones 3D propias de la <strong>Unidad X-01</strong> y del <strong>Bot Guardia Corrupto</strong>; composición espacial e iluminación temática de los 6 pisos, modelos 3D de componentes electrónicos y edición audiovisual del tráiler.</p>
+      </article>
+
+      <article class="team-card">
+        <div class="avatar-badge cyan">JA</div>
+        <h3>Jose Alejandro Salazar Quiroga</h3>
+        <span class="role-tag">Programación de Mecánicas, IA (NavMesh), UI/Audio y Despliegue WebGL</span>
+        <p>Arquitectura de scripts C# (<code>GameManager</code>, <code>PlayerController</code>, <code>IsometricCamera</code>), interacciones por <code>Physics.Raycast</code> y <code>Trigger</code>, máquina de estados <code>EnemyAI</code> con <code>NavMesh</code>, interfaz <code>UIManager</code>, audio y publicación oficial en WebGL / GitHub Pages.</p>
+      </article>
+    </div>
+
+    <div class="credits-note reveal">
+      <p><strong>Autoría de Recursos:</strong> Modelos 3D y animaciones de los personajes principales (Unidad X-01 y Bot Guardia Corrupto), mallas 3D de los 5 tipos de componentes electrónicos, sistema de audio procedural/sintetizado, interfaz HUD y el 100% de la arquitectura de scripts C# fueron desarrollados e integrados para el proyecto. Motor utilizado: <strong>Unity 6 (6000.6.0f1 — Universal Render Pipeline)</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>PROTOCOLO OMEGA: RESCATE TECNOLÓGICO</strong>
+      <span>Evaluación Final · Game Development · 2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#jugar">Jugar WebGL</a>
+      <a href="#trailer">Tráiler</a>
+      <a href="docs/GDD_Protocolo_Omega.pdf" download>GDD PDF</a>
+    </div>
+  </div>
 </footer>
 
-<script src="script.js"></script>
+<!-- VISOR LIGHTBOX PARA GALERÍA -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar imagen">✕</button>
+  <img id="lightboxImg" src="" alt="Vista ampliada">
+</div>
+
+<script src="script.js?v=3"></script>
 </body>
 </html>
